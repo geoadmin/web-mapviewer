@@ -63,7 +63,7 @@ catalog:
     '@vue/eslint-config-typescript': ^14.8.0
     '@vue/test-utils': ^2.4.6
     '@vue/tsconfig': ^0.8.1
-    '@vueuse/core': ^14.2.1
+    '@vueuse/core': ^15.0.0
     '@xmldom/xmldom': ^0.8.11
     animate.css: ^4.1.1
     axios: ^1.13.5
