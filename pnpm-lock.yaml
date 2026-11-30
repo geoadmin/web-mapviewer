@@ -49,8 +49,8 @@ catalogs:
       specifier: ^0.3.0
       version: 0.3.0
     '@geoblocks/ol-maplibre-layer':
-      specifier: ^1.0.3
-      version: 1.0.3
+      specifier: ^2.0.0
+      version: 2.0.0
     '@intlify/core-base':
       specifier: ^11.2.8
       version: 11.2.8
@@ -724,7 +724,7 @@ importers:
         version: 0.3.0(ol@10.8.0)
       '@geoblocks/ol-maplibre-layer':
         specifier: 'catalog:'
-        version: 1.0.3(maplibre-gl@5.19.0)(ol@10.8.0)
+        version: 2.0.0(maplibre-gl@5.19.0)(ol@10.8.0)
       '@mapbox/togeojson':
         specifier: 'catalog:'
         version: 0.16.2
@@ -2023,10 +2023,10 @@ packages:
     peerDependencies:
       ol: 6 || 7 || 8 || 9 || 10
 
-  '@geoblocks/ol-maplibre-layer@1.0.3':
-    resolution: {integrity: sha512-NKr7iqIezw5XWKy6Dw32mYdo3tcNXIOb+wI/nguhiqKxntFvvpiQAsv38lM9xpTkqlDRd1JKLfAHaqtc7jy4Ug==}
+  '@geoblocks/ol-maplibre-layer@2.0.0':
+    resolution: {integrity: sha512-lRpCS5VhTdabQV7axjoSS2yYRH3xpRWcILvN03Nb/Mk22FIHhkrNYqTcini0FMXIx93hJUXcAgjp1AULFc4kvw==}
     peerDependencies:
-      maplibre-gl: '>=2.0.4'
+      maplibre-gl: '>=5.11.0'
       ol: ^6 || ^7 || ^8 || ^9 || ^10
 
   '@geoblocks/print@0.7.9':
@@ -8909,7 +8909,7 @@ snapshots:
     optionalDependencies:
       '@geoblocks/print': 0.7.9(ol@10.8.0)
 
-  '@geoblocks/ol-maplibre-layer@1.0.3(maplibre-gl@5.19.0)(ol@10.8.0)':
+  '@geoblocks/ol-maplibre-layer@2.0.0(maplibre-gl@5.19.0)(ol@10.8.0)':
     dependencies:
       maplibre-gl: 5.19.0
       ol: 10.8.0
