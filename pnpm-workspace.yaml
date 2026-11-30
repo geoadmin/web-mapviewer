@@ -46,7 +46,7 @@ catalog:
     '@types/bootstrap': ^5.2.10
     '@types/chai': ^5.2.3
     '@types/geojson': ^7946.0.16
-    '@types/jsdom': ^28.0.3
+    '@types/jsdom': ^30.0.0
     '@types/lodash': ^4.17.24
     '@types/luxon': ^3.7.1
     '@types/node': ^25.9.2
