@@ -13,6 +13,13 @@ on:
       - labeled
       - unlabeled
 
+# Restrict the default GITHUB_TOKEN permissions, each job must explicitly request what it needs
+permissions: {}
+
 jobs:
   semver:
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: write
     uses: geoadmin/.github/.github/workflows/pr-auto-semver.yml@master
