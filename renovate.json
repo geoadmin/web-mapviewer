@@ -1,27 +1,15 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["github>swissgeo/.github:renovate-preset"],
+    "extends": ["github>swissgeo/.github:renovate-preset", "security:only-security-updates"],
     "reviewers": ["keetraxx", "romankaravia", "schtibe"],
     "baseBranchPatterns": ["develop"],
     "lockFileMaintenance": {
-        "enabled": true
+        "enabled": false
     },
     "packageRules": [
         {
             "description": "Do not update the packageManager field in package.json files",
             "matchDepTypes": ["packageManager"],
-            "enabled": false
-        },
-        {
-            "description": "Update typescript major updates manually",
-            "matchPackageNames": ["typescript"],
-            "matchUpdateTypes": ["major"],
-            "enabled": false
-        },
-        {
-            "description": "Update prettier manually, prettier introduces breaking changes in minor updates",
-            "matchPackageNames": ["prettier"],
-            "matchUpdateTypes": ["major", "minor"],
             "enabled": false
         }
     ],
