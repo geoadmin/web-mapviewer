@@ -26,14 +26,16 @@ const APPLICATION_OGC_WMS_XML_TYPE = 'application/vnd.ogc.wms_xml'
 const PLAIN_TEXT_TYPE = 'text/plain'
 
 
-function getApi3TimeInstantParam(layer) {
-    // The api3 identify endpoint timeInstant parameter doesn't support the "all" and "current"
-    // timestamp therefore we need to set it to null in this case.
-    if (
-        layer.timeConfig?.currentYear &&
-        ![ALL_YEARS_TIMESTAMP, CURRENT_YEAR_TIMESTAMP].includes(layer.timeConfig.currentYear)
-    ) {
-        return layer.timeConfig.currentYear
+export function getApi3TimeInstantParam(layer) {
+    const currentYear = layer.timeConfig?.currentYear
+    // The api3 identify endpoint returns the features of all years with timeInstant=all
+    if (currentYear === ALL_YEARS_TIMESTAMP) {
+        return ALL_YEARS_TIMESTAMP
+    }
+    // Without timeInstant, the api3 identify endpoint returns the features of the most recent
+    // year, which is what "current" stands for
+    if (currentYear && currentYear !== CURRENT_YEAR_TIMESTAMP) {
+        return currentYear
     }
     return null
 }
