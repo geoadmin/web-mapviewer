@@ -11,6 +11,13 @@
             "description": "Do not update the packageManager field in package.json files",
             "matchDepTypes": ["packageManager"],
             "enabled": false
+        },
+        {
+            "description": "Vulnerability PRs only for CRITICAL alerts (CVSS 9.0-10.0). Not a documented option, a community pattern: see PR #1618",
+            "matchJsonata": [
+                "isVulnerabilityAlert and ($not($exists(vulnerabilitySeverity)) or vulnerabilitySeverity != 'CRITICAL')"
+            ],
+            "enabled": false
         }
     ],
     "postUpgradeTasks": {
