@@ -5,9 +5,13 @@
  * <span>{{ non_matching }}</span> <span :class="classes">{{ matching_pattern }}</span> <span>{{
  * non_matching }}</span>
  */
+import DOMPurify from 'dompurify'
 import { computed } from 'vue'
 
 import { segmentizeMatch } from '@/utils/utils'
+
+// Tags used in search result titles (search service: b, i; search.api.js: strong, br)
+const SANITIZE_OPTIONS = { ALLOWED_TAGS: ['b', 'i', 'strong', 'br'], ALLOWED_ATTR: [] }
 
 const { text, search, markers } = defineProps({
     /**
@@ -20,10 +24,10 @@ const { text, search, markers } = defineProps({
         required: true,
     },
     /**
-     * Allow HTML tags in text
+     * Allow simple formatting tags (b, i, strong, ...) in text. The text is sanitized before it is
+     * rendered, as it can contain user data (e.g. the name of a KML feature).
      *
      * @type {Boolean}
-     * @WARNING Should only be used if the text source is safe !
      */
     allowHtml: { type: Boolean, default: false },
     /**
@@ -71,7 +75,7 @@ function getClasses(match) {
             :key="`${segment.text}-${index}`"
             :class="getClasses(segment.match)"
             :data-cy="`segment${segment.match ? '-match' : ''}`"
-            v-html="segment.text"
+            v-html="DOMPurify.sanitize(segment.text, SANITIZE_OPTIONS)"
         />
         <!-- eslint-enable vue/no-v-html-->
     </span>

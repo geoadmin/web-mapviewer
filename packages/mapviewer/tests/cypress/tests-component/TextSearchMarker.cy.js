@@ -61,6 +61,20 @@ describe('<TextSearchMarker />', () => {
         })
 
         //----------------------------------------------------------------------
+        cy.log('It sanitizes the HTML text and keeps the formatting tags')
+        cy.mount(TextSearchMarker, {
+            props: {
+                text: '<i>Quartier</i> <b>Matte</b><img src="x" onerror="window.textSearchXss = true">',
+                search: 'matte',
+                allowHtml: true,
+            },
+        })
+        cy.get('i').should('contain', 'Quartier')
+        cy.get('[data-cy="segment-match"]').should('contain', 'Matte')
+        cy.get('img').should('not.exist')
+        cy.window().should((win) => expect(win.textSearchXss).to.be.undefined)
+
+        //----------------------------------------------------------------------
         cy.log('It mark a search pattern with default markers')
         cy.mount(TextSearchMarker, {
             props: { text: 'This a simple-345 text', search: /simple-\d+/ },
