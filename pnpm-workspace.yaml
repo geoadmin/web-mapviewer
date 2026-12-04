@@ -41,7 +41,7 @@ catalog:
     '@rushstack/eslint-patch': ^1.16.1
     '@tailwindcss/vite': ^4.2.1
     '@tmcw/togeojson': ^7.1.2
-    '@tsconfig/node22': ^22.0.5
+    '@tsconfig/node24': ^24.0.0
     '@turf/turf': ^7.3.4
     '@types/bootstrap': ^5.2.10
     '@types/chai': ^5.2.3
