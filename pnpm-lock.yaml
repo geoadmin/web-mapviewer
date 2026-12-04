@@ -215,7 +215,7 @@ catalogs:
       version: 3.10.1
     lodash:
       specifier: ^4.17.23
-      version: 4.17.23
+      version: 4.18.1
     maplibre-gl:
       specifier: ^5.19.0
       version: 5.19.0
@@ -497,7 +497,7 @@ importers:
         version: link:../geoadmin-numbers
       lodash:
         specifier: 'catalog:'
-        version: 4.17.23
+        version: 4.18.1
       proj4:
         specifier: 'catalog:'
         version: 2.20.2
@@ -772,7 +772,7 @@ importers:
         version: 3.10.1
       lodash:
         specifier: 'catalog:'
-        version: 4.17.23
+        version: 4.18.1
       maplibre-gl:
         specifier: 'catalog:'
         version: 5.19.0
@@ -5583,9 +5583,6 @@ packages:
 
   lodash.truncate@4.4.2:
     resolution: {integrity: sha512-jttmRe7bRse52OsWIMDLaXxWqRAmtIUccAQ3garviCqJjafXOfNMO0yMfNpdD6zbGaTU0P5Nz7e7gAT6cKmJRw==}
-
-  lodash@4.17.23:
-    resolution: {integrity: sha512-LgVTMpQtIopCi79SJeDiP0TfWi5CNEc/L/aRdTh3yIvmZXTnheWpKjSZhnvMl8iXbC1tFg9gdHHDMLoV7CnG+w==}
 
   lodash@4.18.1:
     resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
@@ -11760,7 +11757,7 @@ snapshots:
       hasha: 5.2.2
       is-installed-globally: 0.4.0
       listr2: 9.0.5
-      lodash: 4.17.23
+      lodash: 4.18.1
       log-symbols: 4.1.0
       minimist: 1.2.8
       ospath: 1.2.2
@@ -12616,7 +12613,7 @@ snapshots:
   git-describe@4.1.1:
     dependencies:
       '@types/semver': 7.7.1
-      lodash: 4.17.23
+      lodash: 4.18.1
     optionalDependencies:
       semver: 5.7.2
 
@@ -13330,8 +13327,6 @@ snapshots:
   lodash.sortby@4.7.0: {}
 
   lodash.truncate@4.4.2: {}
-
-  lodash@4.17.23: {}
 
   lodash@4.18.1: {}
 
@@ -15539,7 +15534,7 @@ snapshots:
     dependencies:
       axios: 1.13.5(debug@4.4.3(supports-color@8.1.1))
       joi: 18.0.2
-      lodash: 4.17.23
+      lodash: 4.18.1
       minimist: 1.2.8
       rxjs: 7.8.2
     transitivePeerDependencies:
