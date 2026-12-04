@@ -1,10 +1,10 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["github>swissgeo/.github:renovate-preset"],
+    "extends": ["github>swissgeo/.github:renovate-preset", "security:only-security-updates"],
     "reviewers": ["keetraxx", "romankaravia", "schtibe"],
     "baseBranchPatterns": ["develop"],
     "lockFileMaintenance": {
-        "enabled": true
+        "enabled": false
     },
     "packageRules": [
         {
@@ -13,15 +13,10 @@
             "enabled": false
         },
         {
-            "description": "Update typescript major updates manually",
-            "matchPackageNames": ["typescript"],
-            "matchUpdateTypes": ["major"],
-            "enabled": false
-        },
-        {
-            "description": "Update prettier manually, prettier introduces breaking changes in minor updates",
-            "matchPackageNames": ["prettier"],
-            "matchUpdateTypes": ["major", "minor"],
+            "description": "Vulnerability PRs only for CRITICAL alerts (CVSS 9.0-10.0). Not a documented option, a community pattern: see PR #1618",
+            "matchJsonata": [
+                "isVulnerabilityAlert and ($not($exists(vulnerabilitySeverity)) or vulnerabilitySeverity != 'CRITICAL')"
+            ],
             "enabled": false
         }
     ],
