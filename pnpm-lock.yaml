@@ -13,8 +13,8 @@ catalogs:
       specifier: ^7.2.0
       version: 7.2.0
     '@cypress/vue':
-      specifier: ^6.0.2
-      version: 6.0.2
+      specifier: ^7.0.0
+      version: 7.0.1
     '@eslint/js':
       specifier: ^10.0.1
       version: 10.0.1
@@ -824,7 +824,7 @@ importers:
         version: 7.2.0(cypress@16.3.0)(supports-color@8.1.1)
       '@cypress/vue':
         specifier: 'catalog:'
-        version: 6.0.2(cypress@16.3.0)(vue@3.5.29(typescript@5.9.3))
+        version: 7.0.1(cypress@16.3.0)(vue@3.5.29(typescript@5.9.3))
       '@fontsource/noto-sans':
         specifier: 'catalog:'
         version: 5.2.10
@@ -1728,9 +1728,9 @@ packages:
     peerDependencies:
       cypress: '>=15.0.0'
 
-  '@cypress/vue@6.0.2':
-    resolution: {integrity: sha512-To+Ik4CnhTPMmDh7VGpl5k0Z1LuE0xrI0j6LF7QyjROY2bkQwUE50WTmVPCz/Dvez9WrVpkJjRmflR5KlVmGiQ==}
-    engines: {node: '>=18'}
+  '@cypress/vue@7.0.1':
+    resolution: {integrity: sha512-V7nI+NneyUGQ27z4Mzgbqyv59wEnMxfktfaiXzMXRXCpttfqfx3G4MdK6nacpMfEZve8IfVK6eVrWkogPRpWxw==}
+    engines: {node: ^22.0.0 || ^24.0.0 || >=26.0.0}
     peerDependencies:
       '@cypress/webpack-dev-server': '*'
       cypress: '>=7.0.0'
@@ -8673,7 +8673,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@cypress/vue@6.0.2(cypress@16.3.0)(vue@3.5.29(typescript@5.9.3))':
+  '@cypress/vue@7.0.1(cypress@16.3.0)(vue@3.5.29(typescript@5.9.3))':
     dependencies:
       cypress: 16.3.0
       vue: 3.5.29(typescript@5.9.3)
