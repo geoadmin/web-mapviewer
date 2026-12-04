@@ -104,7 +104,6 @@
         "axios-retry": "catalog:",
         "chai": "catalog:",
         "cypress": "catalog:",
-        "cypress-browser-permissions": "catalog:",
         "cypress-real-events": "catalog:",
         "cypress-recurse": "catalog:",
         "cypress-vite": "catalog:",

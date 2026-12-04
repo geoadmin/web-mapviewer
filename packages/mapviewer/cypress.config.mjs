@@ -1,6 +1,5 @@
 import { devServer } from '@cypress/vite-dev-server'
 import { defineConfig } from 'cypress'
-import { cypressBrowserPermissionsPlugin } from 'cypress-browser-permissions'
 import vitePreprocessor from 'cypress-vite'
 import { existsSync, readdirSync, unlinkSync } from 'node:fs'
 import { join } from 'node:path'
@@ -38,10 +37,9 @@ export default defineConfig({
                         // Since we're running the Cypress tests on trusted sites,
                         // we can enable the --no-sandbox flag to reduce memory consumption
                         launchOptions.args.push('--no-sandbox')
-                        // When running Cypress tests in headless mode,
-                        // we can disable the WebGL graphics on the rendered pages
-                        // to avoid additional memory usage by passing the --disable-webgl flag.
-                        launchOptions.args.push('--disable-webgl')
+                        // The 3D viewer (Cesium) needs WebGL. Without a GPU, newer Chrome versions
+                        // only offer WebGL through SwiftShader (software rendering) when this flag is set.
+                        launchOptions.args.push('--enable-unsafe-swiftshader')
                         // When running tests on low-resource machines,
                         // using hardware acceleration can impact performance.
                         // To avoid this, we can pass the --disable-gpu flag.
@@ -67,9 +65,6 @@ export default defineConfig({
                     },
                 })
             )
-
-            // plugin that help tests define which browser permission is set or denied (e.g. location API)
-            cypressBrowserPermissionsPlugin(on, config)
 
             // adding task to help manage (local/downloaded) files
             on('task', {

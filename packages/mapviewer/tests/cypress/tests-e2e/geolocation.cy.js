@@ -16,20 +16,13 @@ const { GeolocationPositionError } = window
 
 const testCases = [{ description: 'on 2D Map', is3D: false }]
 
-// PB-701: TODO Those tests below are not working as expected, as the cypress-browser-permissions is not
-// working and the geolocation is always allowed, this needs to be reworked and probably need to
-// use another plugin.
+// PB-701: TODO Those tests below are not working as expected: the geolocation permission is always
+// allowed. The cypress-browser-permissions plugin did not seem to work here and was removed with Cypress 16
+// (suite-level `env` overrides are no longer allowed). Setting permissions needs another approach.
 
 describe('Geolocation cypress', () => {
     context(
         'Test geolocation when first time activating it',
-        {
-            env: {
-                browserPermissions: {
-                    geolocation: 'ask',
-                },
-            },
-        },
         () => {
             testCases.forEach(({ description, is3D }) => {
                 it(`Prompt the user to authorize geolocation when the geolocation button is clicked for the first time ${description}`, () => {
@@ -48,13 +41,6 @@ describe('Geolocation cypress', () => {
 
     context(
         'Test geolocation when geolocation is authorized',
-        {
-            env: {
-                browserPermissions: {
-                    geolocation: 'allow',
-                },
-            },
-        },
         () => {
             testCases.forEach(({ description, is3D }) => {
                 it(`Doesn't prompt the user if geolocation has previously been authorized ${description}`, () => {

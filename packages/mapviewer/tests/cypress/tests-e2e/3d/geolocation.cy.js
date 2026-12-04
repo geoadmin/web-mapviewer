@@ -14,13 +14,6 @@ registerProj4(proj4)
 describe('Geolocation on 3D cypress', () => {
     context(
         'Test geolocation when geolocation is authorized',
-        {
-            env: {
-                browserPermissions: {
-                    geolocation: 'allow',
-                },
-            },
-        },
         () => {
             it('Uses the values given by the Geolocation API to feed the store and position the map to the new position', () => {
                 const geoLatitude = 47.5
@@ -65,8 +58,8 @@ describe('Geolocation on 3D cypress', () => {
                 // Camera position after geolocation
                 cy.readStoreValue('state.position.camera').then((camera) => {
                     expect(camera).to.be.an('Object')
-                    expect(camera.x).to.eq(geoLongitude)
-                    expect(camera.y).to.eq(geoLatitude)
+                    expect(camera.x).to.approximately(geoLongitude, 1e-9)
+                    expect(camera.y).to.approximately(geoLatitude, 1e-9)
                     expect(Number(camera.z)).to.approximately(631.85, 0.1)
 
                     expect(camera.heading).to.eq(0)

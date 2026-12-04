@@ -83,13 +83,6 @@ describe('Testing the share menu', () => {
         })
         context(
             'Geolocation management while generating share links',
-            {
-                env: {
-                    browserPermissions: {
-                        geolocation: 'allow',
-                    },
-                },
-            },
             () => {
                 beforeEach(() => {
                     // closing the menu

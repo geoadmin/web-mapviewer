@@ -73,8 +73,7 @@ catalog:
     chai: ^6.2.2
     chart.js: ^4.5.1
     chartjs-plugin-zoom: ^2.2.0
-    cypress: ^15.10.0
-    cypress-browser-permissions: ^1.1.0
+    cypress: 16.3.0
     cypress-real-events: ^1.15.0
     cypress-recurse: ^1.37.1
     cypress-vite: ^1.10.0
