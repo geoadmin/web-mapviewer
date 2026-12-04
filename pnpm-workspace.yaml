@@ -16,7 +16,7 @@ catalog:
     # Exact versions below are the versions in use, not a freeze: Renovate may still propose
     # updates for them. Every exact pin must have its reason in a comment directly above it.
     '@4tw/cypress-drag-drop': ^2.3.1
-    '@cypress/vite-dev-server': ^7.2.0
+    '@cypress/vite-dev-server': ^8.0.0
     '@cypress/vue': ^6.0.2
     '@eslint/js': ^10.0.1
     '@eslint/markdown': ^7.5.1
