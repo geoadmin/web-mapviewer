@@ -296,7 +296,7 @@ catalogs:
       version: 8.60.1
     uuid:
       specifier: ^13.0.0
-      version: 13.0.0
+      version: 13.0.1
     vite:
       specifier: ^7.3.5
       version: 7.3.5
@@ -796,7 +796,7 @@ importers:
         version: 1.15.7
       uuid:
         specifier: 'catalog:'
-        version: 13.0.0
+        version: 13.0.1
       vue:
         specifier: 'catalog:'
         version: 3.5.29(typescript@5.9.3)
@@ -7206,8 +7206,8 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  uuid@13.0.0:
-    resolution: {integrity: sha512-XQegIaBTVUjSHliKqcnFqYypAd4S+WCYt5NIeRs6w/UAry7z8Y9j5ZwRRL4kzq9U3sD6v+85er9FvkEaBpji2w==}
+  uuid@13.0.1:
+    resolution: {integrity: sha512-9ezox2roIft6ExBVTVqibSd5dc5/47Sw/uY6b4SjQUT2TzQ0tltNquWA46y4xPQmdZYqvnio22SgWd41M86+jw==}
     hasBin: true
 
   uzip-module@1.0.3:
@@ -15274,7 +15274,7 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  uuid@13.0.0: {}
+  uuid@13.0.1: {}
 
   uzip-module@1.0.3: {}
 
