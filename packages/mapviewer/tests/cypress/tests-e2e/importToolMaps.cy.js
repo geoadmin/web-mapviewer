@@ -7,8 +7,9 @@ describe('The Import Maps Tool', () => {
         cy.goToMapView({}, true)
         cy.openMenuIfMobile()
     })
-    // TODO: Cypress 16 'modern' visibility counts catalogue items scrolled out of the list as visible.
-    // The assertions below rely on the old behaviour; rework them, then drop this override.
+    // Cypress 16 'modern' visibility counts catalogue items scrolled out of the list as visible.
+    // The assertions below rely on the old behaviour, so this test keeps 'legacy' on purpose.
+    // web-mapviewer is legacy, so we don't rework the test for this.
     it('Import external wms layers', { visibilityStrategy: 'legacy' }, () => {
         cy.intercept(
             {
