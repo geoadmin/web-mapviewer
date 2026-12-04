@@ -28,7 +28,7 @@ export default defineConfig({
     videosFolder: 'tests/cypress/videos',
 
     e2e: {
-        setupNodeEvents(on, config) {
+        setupNodeEvents(on) {
             on('before:browser:launch', (browser, launchOptions) => {
                 // see https://www.bigbinary.com/blog/how-we-fixed-the-cypress-out-of-memory-error-in-chromium-browsers
                 if (['chrome', 'edge'].includes(browser.name)) {
