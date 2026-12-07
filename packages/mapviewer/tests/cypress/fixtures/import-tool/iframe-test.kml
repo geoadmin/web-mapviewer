@@ -30,6 +30,15 @@ test description
 <p>Check out this <a href="https://www.openstreetmap.org">https://www.openstreetmap.org</a> for more info.</p>
 <iframe id="inlineFrameExample" title="Inline Frame Example" width="300" height="200" src="https://www.openstreetmap.org/export/embed.html?bbox=-0.004017949104309083%2C51.47612752641776%2C0.00030577182769775396%2C51.478569861898606&layer=mapnik">
 </iframe>
+<div data-cy="kml-overlay" class="position-fixed top-0 start-0 w-100 h-100" style="z-index: 999999; background: red">Overlay</div>
+<p data-cy="kml-styled" class="kml-styled">Styled</p>
+<style>
+body { display: none; }
+.kml-styled { color: rgb(0, 128, 0); }
+@scope (body) { * { display: none; } }
+:scope { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 999999; }
+} body { display: none; } {
+</style>
 ]]>
                   </description>
                   <Style>

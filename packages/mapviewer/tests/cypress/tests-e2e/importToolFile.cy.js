@@ -154,6 +154,10 @@ describe('The Import File Tool', () => {
             .should('contain', 'Check out this [BLOCKED EXTERNAL CONTENT] for more')
             .should('contain', 'Description')
             .should('contain', 'Contains third party content')
+
+        cy.log('Styling of the description stays inside its box')
+        cy.get('[data-cy="kml-styled"]').should('have.css', 'color', 'rgb(0, 128, 0)')
+        cy.get('[data-cy="infobox-close"]').should('be.visible')
         cy.get('[data-cy="infobox-close"]').click()
         cy.openMenuIfMobile()
         cy.get(`[data-cy^="button-remove-layer-${iframeTestFile}"]:visible`).click()
