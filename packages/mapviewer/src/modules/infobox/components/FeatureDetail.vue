@@ -69,13 +69,26 @@ function sanitizeHtml(htmlText, withIframe = false) {
             handleNode(node, 'src')
         }
     })
+    // A <style> element would apply to the whole viewer. Re-serialize its parsed rules inside
+    // `@scope { }` so they only apply inside the element holding the <style> (parsing also drops
+    // @import and stray braces). Browsers without @scope ignore the block.
+    DOMPurify.addHook('uponSanitizeElement', function (node, data) {
+        if (data.tagName === 'style') {
+            const sheet = new CSSStyleSheet()
+            sheet.replaceSync(node.textContent)
+            const rules = Array.from(sheet.cssRules, (rule) => rule.cssText).join('\n')
+            node.textContent = `@scope {\n${rules}\n}`
+        }
+    })
     const config = {
         ADD_TAGS: withIframe ? ['iframe'] : [],
         ALLOWED_URI_REGEXP: /^(https?|mailto|tel|sms):/i, // Blocks file://, javascript:
     }
     const response = DOMPurify.sanitize(htmlText, config)
     DOMPurify.removeHook('afterSanitizeAttributes')
-    return response
+    DOMPurify.removeHook('uponSanitizeElement')
+    // Inner wrapper, so that `:scope` of a <style> is never the containing .sanitized-html box
+    return `<div>${response}</div>`
 }
 
 function getIframeHosts(value) {
@@ -106,6 +119,7 @@ function getIframeHosts(value) {
     />
     <div
         v-else-if="hasFeatureStringData"
+        class="sanitized-html"
         v-html="sanitizeHtml(feature.data)"
     />
     <!-- eslint-enable vue/no-v-html-->
@@ -134,6 +148,7 @@ function getIframeHosts(value) {
                 </div>
                 <!-- eslint-disable vue/no-v-html-->
                 <div
+                    class="sanitized-html"
                     data-cy="feature-detail-description-content"
                     v-html="t(value)"
                 />
@@ -187,5 +202,12 @@ function getIframeHosts(value) {
 }
 :global(.htmlpopup-container td.cell-left) {
     padding-right: 10px;
+}
+// Untrusted content (e.g. a KML description) keeps its styling, but cannot leave its box
+// (position: fixed, z-index) and cover the rest of the viewer.
+// Content wider or taller than the box scrolls instead of being cut off by the containment.
+.sanitized-html {
+    contain: paint;
+    overflow: auto;
 }
 </style>
